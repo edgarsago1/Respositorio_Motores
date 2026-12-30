@@ -1,6 +1,6 @@
 #include "../../include/Engine/Camera2D.hpp"
 
-#include <algorithm> // for std::clamp
+#include <algorithm> 
 Camera2D* Camera2D::s_mainCamera = nullptr;
 void Camera2D::SetPosition(const Vector2 &pos){
     m_position = pos;
