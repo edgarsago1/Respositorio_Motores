@@ -1,7 +1,10 @@
 #pragma once
 
 #include "Scene.hpp"
-#include "ResourceManager.hpp"
+
+class ResourceManager;
+class AudioManager;
+
 enum class SceneAction {
     None,
     Change,
@@ -17,6 +20,7 @@ private:
     std::unique_ptr<Scene> m_pendingScene{nullptr};
     SDL_Window* window{nullptr};
     ResourceManager* m_resource_manager{nullptr};
+    AudioManager* m_audioManager{nullptr};
 public:
 
     void SetWindow(SDL_Window* win){
@@ -26,6 +30,11 @@ public:
     // Le da un apuntador del administrador de recursos al manager para comunicación con escenas, pero por reglas, scenemanager no puede modificar al manager
     void SetResourceManager(ResourceManager* manager){
         m_resource_manager = manager;
+    }
+
+    // Le da un apuntador del administrador de audio al manager para comunicación con escenas, pero por reglas, scenemanager no puede modificar al manager
+    void SceneManager::SetAudioManager(AudioManager* audioManager){
+        m_audioManager = audioManager;
     }
 
     bool HasScenes();
@@ -52,4 +61,6 @@ public:
     SDL_Window* GetWindow() const;
 
     ResourceManager* GetResourceManager() const;
+
+    AudioManager* GetAudioManager() const;
 };

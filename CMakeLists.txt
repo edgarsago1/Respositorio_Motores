@@ -41,6 +41,7 @@ find_package(SDL3_image CONFIG REQUIRED)
 #    set(SDL3_IMAGE_TARGET SDL3_image::SDL3_image)
 #endif()
 
+find_package(SDL3_mixer CONFIG REQUIRED)
 
 
 
@@ -52,6 +53,7 @@ src/Engine/GameObject.cpp
 src/Engine/Scene.cpp
 src/Engine/SceneManager.cpp
 src/Engine/ResourceManager.cpp
+src/Engine/AudioManager.cpp
 src/Engine/Camera2D.cpp
 src/Engine/Components/AnimationComponent.cpp
 src/Engine/Components/TransformComponent.cpp
@@ -66,6 +68,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE src)
 target_link_libraries(${PROJECT_NAME} PRIVATE
     SDL3::SDL3
     SDL3_image::SDL3_image
+    SDL3_mixer::SDL3_mixer
 )
 
 # Copiar directorio de assets al directorio de salida de compilación

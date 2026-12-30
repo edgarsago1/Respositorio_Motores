@@ -5,6 +5,7 @@
 
 #include "../include/Engine/SceneManager.hpp"
 #include "../include/Engine/ResourceManager.hpp"
+#include "../include/Engine/AudioManager.hpp"
 #include "../include/Game/ResourceDemoScene.hpp"
 void SDL_LogPlatformInfo(); 
 
@@ -15,15 +16,15 @@ struct AppState
 
     // Temporizador para Delta Time
     Uint64 last_ticks{0};
-    // Modo de depuración visual para inspeccionar colisionadores
-    SceneManager sceneManager;
     ResourceManager resourceManager;
+    AudioManager audioManager;
+    SceneManager sceneManager;
 
 } appstate;
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
 {
-    if (!SDL_Init(SDL_INIT_VIDEO))
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
     {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Error al inicializar SDL: %s", SDL_GetError());
         return SDL_APP_FAILURE;
@@ -51,6 +52,11 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
     ::appstate.sceneManager.SetWindow(window);
     ::appstate.resourceManager.SetRenderer(renderer);
     ::appstate.sceneManager.SetResourceManager(&::appstate.resourceManager);
+    if (!::appstate.audioManager.Init()){
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,"Error al inicializar AudioManager: %s", SDL_GetError());
+        return SDL_APP_FAILURE;
+    }
+    ::appstate.sceneManager.SetAudioManager(&::appstate.audioManager);
     ::appstate.sceneManager.ChangeScene(std::make_unique<ResourceDemoScene>(&::appstate.sceneManager, "ResourceDemoScene"));
     ::appstate.sceneManager.ProcessPendingChanges();
     *appstate = &::appstate;
@@ -104,6 +110,7 @@ void SDL_AppQuit(void *appstate, SDL_AppResult result)
     {
         app->sceneManager.Clear();
         app->resourceManager.Clear(); // LIBERACIÓN CORRECTA DE RECURSOS
+        app->audioManager.Shutdown();
         SDL_DestroyRenderer(app->renderer);
         SDL_DestroyWindow(app->window);
     }

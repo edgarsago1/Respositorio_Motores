@@ -85,3 +85,7 @@
     ResourceManager* SceneManager::GetResourceManager() const{
         return m_resource_manager;
     }
+
+    AudioManager* SceneManager::GetAudioManager() const{
+        return m_audioManager;
+}
