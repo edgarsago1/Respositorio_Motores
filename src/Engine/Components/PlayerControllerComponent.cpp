@@ -1,6 +1,7 @@
 #include "../../../Include/Engine/Components/PlayerControllerComponent.hpp"    
     
 #include "../../../Include/Engine/Components/AnimationComponent.hpp"
+#include "../../../Include/Engine/Components/AudioComponent.hpp"
 #include "../../../Include/Engine/Components/SpriteComponent.hpp"
     void PlayerControllerComponent::FixedUpdate(float fixed_dt){
             if (!owner) return;
@@ -13,7 +14,13 @@
             if (keys[SDL_SCANCODE_A] || keys[SDL_SCANCODE_LEFT]) input_dir.x -= 1.0f;
             if (keys[SDL_SCANCODE_D] || keys[SDL_SCANCODE_RIGHT]) input_dir.x += 1.0f;
             Vector2 final_dir = input_dir;
-            // 2. Persecución del cursor del mouse
+            
+            // Prueba de reproducción de sonidos
+            if (keys[SDL_SCANCODE_SPACE]) {
+                auto* audio = owner->GetComponent<AudioComponent>();
+                if (audio)
+                    audio->PlaySound("test");
+            }
 
             // 3. Normalización del vector resultante
             if (final_dir.length_squared() > 0.01f)

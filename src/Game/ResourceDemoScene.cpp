@@ -5,6 +5,7 @@
 #include "../../include/Engine/Components/PlayerControllerComponent.hpp"
 #include "../../include/Engine/Components/SpriteComponent.hpp"
 #include "../../include/Engine/Components/AnimationComponent.hpp"
+#include "../../include/Engine/Components/AudioComponent.hpp"
 #include "../../include/Engine/SceneManager.hpp"
 #include "../../include/Engine/Camera2D.hpp"
 #include "../../include/Math/Vector2.hpp"
@@ -16,6 +17,8 @@ void ResourceDemoScene::Init(){
         m_camera.SetPosition({0.0f, 0.0f});
         m_camera.SetBounds(Vector2{0,0}, Vector2{1440, 0});
         float pos_x = -960.0;
+        // EJEMPLO DE CARGAR AUDIO  
+        m_manager->GetAudioManager()->LoadSound("sound", "assets/test_sound.wav");
         for (int i = 0; i < 4; i ++ ){
             // Sky 
             auto sky = std::make_unique<GameObject>("Sky");
@@ -68,6 +71,9 @@ void ResourceDemoScene::Init(){
         auto* playerTransform = player->AddComponent<TransformComponent>(Vector2{0.0f, 400.0f});
         auto* player_texture = m_manager->GetResourceManager()->GetTexture("assets/player.png");
         auto* player_sprite = player->AddComponent<SpriteComponent>(player_texture, 50.0f, 100.f );
+        // EJEMPLO DE CARGA DE AUDIOS A UNA ENTIDAD
+        auto* player_sound = player->AddComponent<AudioComponent>(m_manager->GetAudioManager());
+        player_sound->AddSound("test", "sound");
         player_sprite->SetLayer(10);
         auto* animation = player->AddComponent<AnimationComponent>(
             23,60, 6, 4, 4, 6

@@ -33,7 +33,7 @@ public:
     }
 
     // Le da un apuntador del administrador de audio al manager para comunicación con escenas, pero por reglas, scenemanager no puede modificar al manager
-    void SceneManager::SetAudioManager(AudioManager* audioManager){
+    void SetAudioManager(AudioManager* audioManager){
         m_audioManager = audioManager;
     }
 
