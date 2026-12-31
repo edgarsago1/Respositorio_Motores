@@ -157,6 +157,16 @@ bool AudioManager::PlayMusic(const std::string& id, int loops, float volume){
     return true;
 }
 
+bool AudioManager::StopSound(MIX_Track* track){
+    if (!track)
+        return false;
+    if (!MIX_StopTrack(track, 0)){ // Intenta detener el track dentro de las pistas activas
+        std::cerr << "Error al detener track: "  << SDL_GetError() << '\n';
+        return false;
+    }
+    return true;
+}
+
 void AudioManager::StopMusic(){
     if (m_musicTrack)
         MIX_StopTrack(m_musicTrack.get(), 0);

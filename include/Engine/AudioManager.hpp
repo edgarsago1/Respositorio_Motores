@@ -92,6 +92,8 @@ public:
     bool PlayMusic(const std::string& id, int loops = -1, float volume = 1.0f);
 
     // Funciones de control (Nombres auto-explicativos)
+    bool StopSound(MIX_Track* track);
+
     void StopMusic();
 
     void PauseMusic();

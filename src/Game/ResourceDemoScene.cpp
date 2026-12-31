@@ -19,11 +19,14 @@ void ResourceDemoScene::Init(){
         float pos_x = -960.0;
         // EJEMPLO DE CARGAR AUDIO  
         m_manager->GetAudioManager()->LoadSound("sound", "assets/test_sound.wav");
+        auto* sky_texture = m_manager->GetResourceManager()->GetTexture("assets/bg_sky.png");
+        auto* mountains_texture = m_manager->GetResourceManager()->GetTexture("assets/bg_mountains.png");
+        auto* ground_texture = m_manager->GetResourceManager()->GetTexture("assets/ground.png");
+        auto* tree_texture = m_manager->GetResourceManager()->GetTexture("assets/bg_trees.png");
         for (int i = 0; i < 4; i ++ ){
             // Sky 
             auto sky = std::make_unique<GameObject>("Sky");
             sky->AddComponent<TransformComponent>(Vector2{pos_x, 0.0f});
-            auto* sky_texture = m_manager->GetResourceManager()->GetTexture("assets/bg_sky.png");
             auto* sky_sprite = sky->AddComponent<SpriteComponent>(sky_texture, 960.0f, 540.f );
             sky_sprite->SetLayer(-30);
             sky_sprite->SetParallaxFactor(Vector2{0.05f, 0.0f});
@@ -31,7 +34,6 @@ void ResourceDemoScene::Init(){
             // Mountains
             auto mountains = std::make_unique<GameObject>("Mountains");
             mountains->AddComponent<TransformComponent>(Vector2{pos_x, 200.0f});
-            auto* mountains_texture = m_manager->GetResourceManager()->GetTexture("assets/bg_mountains.png");
             auto* mountains_sprite = mountains->AddComponent<SpriteComponent>(mountains_texture, 960.0f, 400.f );
             mountains_sprite->SetLayer(-20);
             mountains_sprite->SetParallaxFactor(Vector2{0.25f, 0.0f});
@@ -39,7 +41,6 @@ void ResourceDemoScene::Init(){
             // ground
             auto ground = std::make_unique<GameObject>("ground");
             ground->AddComponent<TransformComponent>(Vector2{pos_x, 450.0f});
-            auto* ground_texture = m_manager->GetResourceManager()->GetTexture("assets/ground.png");
             auto* ground_sprite = ground->AddComponent<SpriteComponent>(ground_texture, 960.0f, 90.f );
             ground_sprite->SetLayer(0);
             ground_sprite->SetParallaxFactor(Vector2{1.0f, 1.0f});
@@ -51,7 +52,6 @@ void ResourceDemoScene::Init(){
         for (int i = 0; i < 13; i ++ ){
             auto tree = std::make_unique<GameObject>("tree");
             tree->AddComponent<TransformComponent>(Vector2{pos_x, 70.0f});
-            auto* tree_texture = m_manager->GetResourceManager()->GetTexture("assets/bg_trees.png");
             auto* tree_sprite = tree->AddComponent<SpriteComponent>(tree_texture, 200.0f, 400.f );
             tree_sprite->SetLayer(-10);
             tree_sprite->SetParallaxFactor(Vector2{0.5f, 0.0f});
@@ -108,6 +108,7 @@ void ResourceDemoScene::Init(){
         
         m_camera.SetFollowHorizontal(true);
         m_camera.SetFollowVertical(false);
+
 }
 
 void ResourceDemoScene::Update(float dt){

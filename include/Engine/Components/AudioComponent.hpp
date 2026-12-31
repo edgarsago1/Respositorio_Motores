@@ -10,10 +10,11 @@ class AudioComponent : public Component
 {
 private:
 
-    AudioManager* m_audioManager = nullptr;
+    AudioManager* m_audioManager{nullptr};
 
     std::unordered_map<std::string, std::string> m_sounds;
 
+    std::unordered_map<std::string, MIX_Track*> m_activeTracks;
 public:
     
     // Constructor: A cada componente solo le damos un apuntador al administrador de recursos 
@@ -25,4 +26,5 @@ public:
     // Simplemente 
     MIX_Track* PlaySound(const std::string& action, float volume = 1.0f);
 
+    void StopSound(const std::string& action);
 };
