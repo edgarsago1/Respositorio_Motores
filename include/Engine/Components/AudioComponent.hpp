@@ -23,8 +23,9 @@ public:
     // Añadir un sonido a la entidad: En este caso tenemos un ID para la acción que la entidad hace y un id que dirige hasta el archivo 
     void AddSound(const std::string& action, const std::string& soundID);
 
-    // Simplemente 
+    // Simplemente reproduce el sonido ligado a la acción mediante una orden al manager
     MIX_Track* PlaySound(const std::string& action, float volume = 1.0f);
 
+    // Ordena detener la reproducción de un sonido ligado a una acción
     void StopSound(const std::string& action);
 };

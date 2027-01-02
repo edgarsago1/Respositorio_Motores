@@ -71,6 +71,7 @@ void ResourceDemoScene::Init(){
         auto* playerTransform = player->AddComponent<TransformComponent>(Vector2{0.0f, 400.0f});
         auto* player_texture = m_manager->GetResourceManager()->GetTexture("assets/player.png");
         auto* player_sprite = player->AddComponent<SpriteComponent>(player_texture, 50.0f, 100.f );
+        player->AddComponent<ColliderComponent>(Vector2{50.0f, 100.0f});
         // EJEMPLO DE CARGA DE AUDIOS A UNA ENTIDAD
         auto* player_sound = player->AddComponent<AudioComponent>(m_manager->GetAudioManager());
         player_sound->AddSound("test", "sound");
@@ -145,7 +146,10 @@ void ResourceDemoScene::Render(SDL_Renderer *renderer){
 
 void ResourceDemoScene::HandleEvent(const SDL_Event &event){
     if (event.type == SDL_EVENT_KEY_DOWN){
-        
+            if(event.key.key == SDLK_F1){
+                m_debugDraw = !m_debugDraw;
+                SDL_Log("Debug Draw: %s", m_debugDraw ? "ACTIVADO" : "DESACTIVADO");
+            }
             if(event.key.key == SDLK_Q){
                 SDL_Log("Número de texturas cargadas en VRAM: %lld", m_manager->GetResourceManager()->GetTextureCount());
                 SDL_Log("Número de entidades en el juego: %i", m_entities.size());
