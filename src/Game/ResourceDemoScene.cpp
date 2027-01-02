@@ -5,6 +5,7 @@
 #include "../../include/Engine/Components/PlayerControllerComponent.hpp"
 #include "../../include/Engine/Components/SpriteComponent.hpp"
 #include "../../include/Engine/Components/AnimationComponent.hpp"
+#include "../../include/Engine/Components/ObstacleComponent.hpp"
 #include "../../include/Engine/Components/AudioComponent.hpp"
 #include "../../include/Engine/SceneManager.hpp"
 #include "../../include/Engine/Camera2D.hpp"
@@ -63,6 +64,8 @@ void ResourceDemoScene::Init(){
         enemy->AddComponent<TransformComponent>(Vector2{2000.0f, 450.0f});
         auto* enemy_texture = m_manager->GetResourceManager()->GetTexture("assets/enemy.png");
         auto* enemy_sprite = enemy->AddComponent<SpriteComponent>(enemy_texture, 50.0f, 50.0f );
+        auto* enemy_collider = enemy->AddComponent<ColliderComponent>(Vector2{50.0f, 50.0f});
+        auto* enemy_obstacle = enemy->AddComponent<ObstacleComponent>();
         enemy_sprite->SetLayer(5);
         enemy_sprite->SetParallaxFactor(Vector2{1.0f, 1.0f});
         m_entities.push_back(std::move(enemy));
